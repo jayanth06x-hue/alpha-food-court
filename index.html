@@ -84,6 +84,38 @@ form input,form textarea{width:100%;padding:12px;border:1px solid var(--line);bo
 .note{font-size:12px;color:var(--muted);line-height:1.5}
 .empty{text-align:center;color:var(--muted);padding:25px}
 
+/* ADDED TO CART POPUP */
+.toast{
+position:fixed;
+bottom:28px;
+left:50%;
+transform:translate(-50%,100px);
+background:#173f36;
+color:white;
+padding:15px 23px;
+border-radius:14px;
+font-weight:800;
+font-size:14px;
+z-index:99999;
+opacity:0;
+visibility:hidden;
+transition:all .3s ease;
+border:1px solid #e3b64b;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+white-space:nowrap;
+pointer-events:none;
+}
+.toast.show{
+opacity:1;
+visibility:visible;
+transform:translate(-50%,0);
+}
+.toast .check{
+color:#ffd45a;
+margin-right:7px;
+font-size:17px;
+}
+
 @media(max-width:760px){
 .links{display:none}
 main{padding:15px 13px 45px}
@@ -95,7 +127,10 @@ main{padding:15px 13px 45px}
 .item{padding:12px;min-height:150px}
 .item h3{font-size:13px}
 }
-@media(max-width:390px){.menu-grid{grid-template-columns:1fr}}
+@media(max-width:390px){
+.menu-grid{grid-template-columns:1fr}
+.toast{font-size:12px;padding:13px 17px}
+}
 </style>
 </head>
 
@@ -219,6 +254,11 @@ After Galaxy<br><b>₹20</b>
 </aside>
 </div>
 
+<!-- SUCCESS POPUP -->
+<div id="toast" class="toast" role="status" aria-live="polite">
+<span class="check">✓</span> Added to Cart Successfully!
+</div>
+
 <script>
 
 const menu = [
@@ -327,6 +367,22 @@ document.getElementById("menuGrid").innerHTML=items.map(x=>`
 function addItem(id){
 cart[id]=(cart[id]||0)+1;
 updateCount();
+showAddedToast();
+}
+
+/* ADDED TO CART POPUP */
+let toastTimer;
+
+function showAddedToast(){
+const toast=document.getElementById("toast");
+
+toast.classList.add("show");
+
+clearTimeout(toastTimer);
+
+toastTimer=setTimeout(()=>{
+toast.classList.remove("show");
+},2000);
 }
 
 function updateCount(){
